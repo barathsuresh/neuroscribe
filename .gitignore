@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+outputs/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/synthetic/*
+!data/synthetic/.gitkeep
+
+# Model weights (segmentation bundle, merged LLM, LoRA adapter) — multi-GB
+# binaries, never belong in git.
+models/
+
+# Terraform — never commit state (contains resource ARNs, account IDs) or
+# account-specific tfvars. .terraform.lock.hcl IS meant to be committed
+# (pins provider versions), so it's intentionally not listed here.
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfvars
+infra/terraform/*.tfvars.json
+!infra/terraform/*.tfvars.example
+infra/terraform/crash.log
+infra/terraform/override.tf
+infra/terraform/override.tf.json
+infra/terraform/tfplan
+infra/terraform/*.tfplan

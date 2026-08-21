@@ -1,0 +1,50 @@
+# QLoRA finetuning config
+# Reference only — the actual run was driven directly by notebooks/train_qlora.ipynb
+# (Colab, via Unsloth's FastModel/get_peft_model API), not by this file. Values
+# below are kept in sync with what that notebook actually used.
+base_model: google/gemma-4-E4B-it
+framework: unsloth  # FastModel.from_pretrained / FastModel.get_peft_model
+
+quantization:
+  load_in_4bit: true
+  dtype: null  # auto-detect (resolved to bf16 on the A100 used for the real run)
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0
+  finetune_vision_layers: false  # text-only finetune
+  finetune_language_layers: true
+  finetune_attention_modules: true
+  finetune_mlp_modules: true
+  bias: none
+
+data:
+  # DatasetDict saved by src/training/prepare_dataset.py, synced to Drive for
+  # the Colab run. 949 train / 119 val / 119 test rows, 160/20/20 patients,
+  # no patient_id leakage across splits (verified in the notebook).
+  path: data/synthetic/final
+  max_seq_length: 1024  # longest observed example was 796 tokens (Gemma-4 tokenizer)
+
+training:
+  output_dir: outputs/qlora-run
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler_type: cosine
+  optim: adamw_8bit
+  eval_strategy: steps
+  # eval_steps computed at runtime to land ~8-10 evaluations across the full
+  # run, not hardcoded — see notebook section 6. Worked out to 19 for the
+  # actual 949-row/3-epoch run (180 total steps).
+  save_strategy: steps
+  save_steps: 50
+  save_total_limit: 3
+  bf16: true
+  seed: 3407
+
+wandb:
+  enabled: true
+  project: neuroscribe-qlora
+  run_name: gemma-4-E4B-it-qlora-neuroscribe

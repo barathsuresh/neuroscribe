@@ -1,0 +1,18 @@
+# FastAPI serving config (plain transformers+peft; see src/serving/README.md
+# for why vLLM/Docker are deferred rather than built now)
+model:
+  base_model: google/gemma-4-E4B-it
+  adapter_path: models/qlora_adapter  # download from Drive MyDrive/neuroscribe/qlora_run/final_adapter/
+  max_new_tokens: 500
+  temperature: 0.7
+
+segmentation:
+  bundle_root: models/bundles/brats_mri_segmentation
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins: ["*"]
+
+logging:
+  log_stage_timings: true

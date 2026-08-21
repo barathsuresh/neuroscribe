@@ -1,0 +1,27 @@
+# Synthetic report + Q&A generation from structured features (NVIDIA NIM teacher model)
+provider: nvidia_nim
+base_url: https://integrate.api.nvidia.com/v1
+model: nvidia/nemotron-3-ultra-550b-a55b
+temperature: 0.7
+
+styles:
+  - concise_clinical_note
+  - detailed_report
+  - plain_language_summary
+
+qa_pairs_per_case: 3
+
+input:
+  features_dir: data/processed/features
+
+output:
+  raw_dir: data/synthetic/raw
+  reports_file: reports.jsonl
+  qa_file: qa.jsonl
+
+concurrency: 5
+
+retry:
+  max_attempts: 5
+  backoff_multiplier: 1
+  backoff_max_seconds: 30

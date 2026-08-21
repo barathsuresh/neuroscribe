@@ -1,0 +1,22 @@
+# Eval harness config
+model:
+  checkpoint_path: outputs/qlora-run
+  base_model: meta-llama/Meta-Llama-3-8B-Instruct
+
+data:
+  test_path: data/synthetic/reports/test.jsonl
+
+metrics:
+  - rouge_l
+  - bert_score
+  - groundedness_score # reuses src/validation checks
+  - llm_judge_score
+
+judge:
+  provider: anthropic
+  model: claude-sonnet-5
+  temperature: 0.0
+  rubric_path: src/evaluation/rubric.yaml
+
+output:
+  results_dir: outputs/eval-results

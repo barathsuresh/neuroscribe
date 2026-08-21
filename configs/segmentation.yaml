@@ -1,0 +1,21 @@
+# MONAI inference config
+model:
+  architecture: SegResNet
+  checkpoint_path: null # path to pretrained weights
+  in_channels: 4 # T1, T1ce, T2, FLAIR
+  out_channels: 3 # WT, TC, ET
+  spatial_dims: 3
+
+data:
+  raw_dir: data/raw/brats2020
+  modalities: [t1, t1ce, t2, flair]
+  roi_size: [128, 128, 128]
+
+inference:
+  device: cuda
+  batch_size: 1
+  sliding_window_overlap: 0.5
+  amp: true
+
+output:
+  processed_dir: data/processed/segmentation

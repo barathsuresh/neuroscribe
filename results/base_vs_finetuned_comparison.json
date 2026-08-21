@@ -1,0 +1,81 @@
+{
+  "base": {
+    "overall": {
+      "n": 119,
+      "grounded_pct": 99.15966386554622,
+      "hallucination_pct": 0.0,
+      "rouge_l": 0.49409074716032536,
+      "bert_score": 0.8749672585174817
+    },
+    "by_type": {
+      "concise_clinical_note": {
+        "n": 20,
+        "grounded_pct": 100.0,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.42614577211045634,
+        "bert_score": 0.8482457220554351
+      },
+      "detailed_report": {
+        "n": 20,
+        "grounded_pct": 100.0,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.3841941103501658,
+        "bert_score": 0.846790561079979
+      },
+      "plain_language_summary": {
+        "n": 20,
+        "grounded_pct": 100.0,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.2825051055993266,
+        "bert_score": 0.845186910033226
+      },
+      "qa": {
+        "n": 59,
+        "grounded_pct": 98.30508474576271,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.6260999856081312,
+        "bert_score": 0.9036718627153817
+      }
+    }
+  },
+  "finetuned": {
+    "overall": {
+      "n": 119,
+      "grounded_pct": 99.15966386554622,
+      "hallucination_pct": 0.0,
+      "rouge_l": 0.7544457016374299,
+      "bert_score": 0.9586872288158962
+    },
+    "by_type": {
+      "concise_clinical_note": {
+        "n": 20,
+        "grounded_pct": 100.0,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.6885218971127902,
+        "bert_score": 0.9587938338518143
+      },
+      "detailed_report": {
+        "n": 20,
+        "grounded_pct": 100.0,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.8459332956857789,
+        "bert_score": 0.9599938422441483
+      },
+      "plain_language_summary": {
+        "n": 20,
+        "grounded_pct": 100.0,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.544056355411063,
+        "bert_score": 0.9287894994020462
+      },
+      "qa": {
+        "n": 59,
+        "grounded_pct": 98.30508474576271,
+        "hallucination_pct": 0.0,
+        "rouge_l": 0.8170984327230764,
+        "bert_score": 0.9683429952395164
+      }
+    }
+  },
+  "improved_cases": []
+}

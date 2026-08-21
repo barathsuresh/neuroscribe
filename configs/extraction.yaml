@@ -1,0 +1,15 @@
+# Structured feature extraction from segmentation masks
+input:
+  segmentation_dir: data/processed/segmentation
+
+features:
+  - tumor_volume_mm3
+  - tumor_location
+  - enhancing_fraction
+  - necrotic_fraction
+  - edema_extent
+  - midline_shift
+
+output:
+  processed_dir: data/processed/features
+  schema: TumorFeatures # pydantic model in src/extraction/schemas.py

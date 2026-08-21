@@ -1,0 +1,19 @@
+# Groundedness checks: synthetic report vs structured features
+input:
+  synthetic_dir: data/synthetic/reports
+  features_dir: data/processed/features
+
+checks:
+  numeric_consistency: true # volumes/percentages in text match features within tolerance
+  hallucinated_findings: true # no findings absent from structured features
+  location_consistency: true
+  tolerance_pct: 5.0
+
+judge:
+  provider: anthropic
+  model: claude-sonnet-5
+  temperature: 0.0
+
+output:
+  report_path: data/synthetic/validation_report.json
+  reject_below_score: 0.8

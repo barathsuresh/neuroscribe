@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in your own values. terraform.tfvars is
+# gitignored — never commit it, it will contain account-specific values.
+
+aws_region = "us-east-1"
+
+# From scripts/upload_to_s3.py's final printed line
+model_artifact_s3_path = "s3://your-bucket/neuroscribe/model.tar.gz"
+model_bucket_arn       = "arn:aws:s3:::your-bucket"
+
+# Look up the current tag before applying — see variables.tf for how.
+huggingface_dlc_image_uri = "763104351884.dkr.ecr.us-east-1.amazonaws.com/huggingface-pytorch-inference:REPLACE_ME"
+
+# ml.g5.xlarge is the default (see variables.tf for why, not ml.g4dn.xlarge)
+# instance_type = "ml.g5.xlarge"
